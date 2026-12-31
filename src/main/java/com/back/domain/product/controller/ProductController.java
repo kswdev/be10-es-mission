@@ -24,6 +24,14 @@ public class ProductController {
     ) {
     }
 
+    record UpdateProductRequest(
+            @NotBlank String name,
+            @NotBlank String category,
+            String description,
+            @Positive int price
+    ) {
+    }
+
     @GetMapping(params = "keyword")
     public List<Product> search(@RequestParam String keyword) {
         return productService.search(keyword);
@@ -39,5 +47,17 @@ public class ProductController {
         return productService.create(
                 request.name(), request.category(), request.description(), request.price()
         );
+    }
+
+    @PutMapping("/{id}")
+    public int update(@PathVariable Long id, @RequestBody @Valid UpdateProductRequest request) {
+        return productService.update(
+                id, request.name(), request.category(), request.description(), request.price()
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        productService.delete(id);
     }
 }

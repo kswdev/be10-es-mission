@@ -1,6 +1,8 @@
 package com.back.domain.search.listener;
 
 import com.back.domain.product.event.ProductCreatedEvent;
+import com.back.domain.product.event.ProductDeletedEvent;
+import com.back.domain.product.event.ProductModifiedEvent;
 import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.service.SearchService;
 import lombok.RequiredArgsConstructor;
@@ -26,5 +28,23 @@ public class SearchEventListener {
                 event.description(),
                 event.category()
         ));
+    }
+
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void consumeProductModified(ProductModifiedEvent event) {
+        searchService.save(new SearchProduct(
+                event.id(),
+                event.name(),
+                event.name(),
+                event.description(),
+                event.category()
+        ));
+    }
+
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void consumeProductDeleted(ProductDeletedEvent event) {
+        searchService.delete(event.id());
     }
 }

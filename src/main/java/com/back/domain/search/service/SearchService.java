@@ -44,6 +44,10 @@ public class SearchService {
         return searchProductRepository.save(searchProduct);
     }
 
+    public void delete(String id) {
+        searchProductRepository.deleteById(id);
+    }
+
     public Page<SearchProduct> search(SearchProductCondition condition, Pageable pageable) {
         if (condition.isAllCategory()) {
             return searchAll(condition.keyword(), pageable);
