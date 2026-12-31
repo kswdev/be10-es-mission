@@ -9,6 +9,10 @@ import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
 import org.springframework.data.elasticsearch.annotations.Setting;
 
+import java.text.Normalizer;
+
+import static java.text.Normalizer.Form.*;
+
 @Getter
 @AllArgsConstructor
 @Document(indexName = "products")
@@ -28,6 +32,10 @@ public class SearchProduct {
             searchAnalyzer = "standard")
     private String autoName;
 
+    @Field(type = FieldType.Text,
+            analyzer = "standard")
+    private String normalizedName;
+
     @Field(type = FieldType.Text)
     private String description;
 
@@ -39,6 +47,7 @@ public class SearchProduct {
                 product.getId().toString(),
                 product.getName(),
                 product.getName(),
+                Normalizer.normalize(product.getName(), NFD),
                 product.getDescription(),
                 product.getCategory()
         );

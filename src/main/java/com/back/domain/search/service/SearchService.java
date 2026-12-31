@@ -14,7 +14,10 @@ import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.core.IndexOperations;
 import org.springframework.stereotype.Service;
 
+import java.text.Normalizer;
 import java.util.List;
+
+import static java.text.Normalizer.Form.NFD;
 
 @Slf4j
 @Service
@@ -64,7 +67,12 @@ public class SearchService {
             return products;
         }
 
-        return searchProductRepository.findByNameFuzzy(keyword, pageable);
+        Page<SearchProduct> fuzzyProducts = searchProductRepository.findByNameFuzzy(keyword, pageable);
+
+        if (fuzzyProducts.getTotalElements() > 0)
+            return fuzzyProducts;
+
+        return searchProductRepository.findByNormalizedNameFuzzy(Normalizer.normalize(keyword, NFD), pageable);
     }
 
     public List<String> autoComplete(@NotBlank String keyword) {

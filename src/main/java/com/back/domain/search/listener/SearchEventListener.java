@@ -25,6 +25,7 @@ public class SearchEventListener {
                 event.id(),
                 event.name(),
                 event.name(),
+                event.name(),
                 event.description(),
                 event.category()
         ));
@@ -35,6 +36,7 @@ public class SearchEventListener {
     public void consumeProductModified(ProductModifiedEvent event) {
         searchService.save(new SearchProduct(
                 event.id(),
+                event.name(),
                 event.name(),
                 event.name(),
                 event.description(),
